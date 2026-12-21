@@ -15,7 +15,7 @@ A numerical investigation of how time-dependent joint torque profiles affect clu
 The implementation is in [`Extended_Essay_Final.ipynb`](Extended_Essay_Final.ipynb).
 
 ```bash
-python -m pip install numpy matplotlib notebook
+python -m pip install -r requirements.txt
 python -m jupyter notebook Extended_Essay_Final.ipynb
 ```
 
