@@ -30,3 +30,9 @@ With the current parameters and all 100 torque-profile combinations, the best fi
 ## Scope
 
 This is a mathematical research model, not a validated biomechanical model. It represents the swing using two rigid links and prescribed torques; results are conditional on the model assumptions, parameters and initial conditions.
+
+## Interpreting the torque sweep
+
+The heatmap rows correspond to pivot torque profiles (`T1`) and columns to wrist torque profiles (`T2`). The notebook evaluates the Cartesian product of ten profiles for each joint, using the amplitude dictionaries `A1_values` and `A2_values` and the same initial angles and angular velocities for each run. Delayed profiles switch from zero to their prescribed amplitude at 20%, 40%, 60%, or 80% of the swing duration.
+
+For convergence checks, change `dt`, rerun the simulation cell, and compare both the winning profile pair and its final speed. The delayed inputs have discontinuities, so ordinary fourth-order convergence of RK4 should not be assumed across a switching time. A smaller step or integration split at the switch can help assess sensitivity to numerical treatment. The sweep identifies the best of the sampled profiles, not a global optimum over all possible torque functions.
